@@ -55,3 +55,5 @@ python -m http.server 8080
 ```
 
 Then open `http://localhost:8080` in Chrome, Edge, or Firefox.
+YOU CAN CHECK THE LIVE WEBSITE HERE-https://shruthimvreddy07-sketch.github.io/Digital-Learning-Platform/
+
