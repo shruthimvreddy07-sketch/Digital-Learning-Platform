@@ -1,0 +1,135 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2063 >>
+stream
+0.082 0.502 0.239 rg
+0 712 612 80 re f
+0.114 0.306 0.847 rg
+0 706 612 6 re f
+BT
+1 1 1 rg
+/F2 18 Tf
+44 756 Td (Geometry & Area Mensuration) Tj
+/F1 11 Tf
+0 -22 Td (Digital Learning Platform  |  Mathematics  |  Grade 8) Tj
+ET
+0.941 0.992 0.957 rg
+40 668 532 22 re f
+0.082 0.502 0.239 rg
+40 668 5 22 re f
+BT
+0.082 0.320 0.550 rg
+/F2 13 Tf
+54 674 Td (1. Perimeter & Area Formulas) Tj
+ET
+BT
+0.120 0.160 0.220 rg
+/F1 10.5 Tf
+50 648 Td (- Rectangle: Perimeter = 2*\(l + b\), Area = l * b.) Tj
+ET
+BT
+0.120 0.160 0.220 rg
+/F1 10.5 Tf
+50 632 Td (- Square: Perimeter = 4*a, Area = a^2.) Tj
+ET
+BT
+0.120 0.160 0.220 rg
+/F1 10.5 Tf
+50 616 Td (- Triangle: Area = \(1/2\) * base * height.) Tj
+ET
+BT
+0.120 0.160 0.220 rg
+/F1 10.5 Tf
+50 600 Td (- Circle: Circumference = 2 * pi * r, Area = pi * r^2 \(pi ~ 22/7\).) Tj
+ET
+0.941 0.992 0.957 rg
+40 568 532 22 re f
+0.082 0.502 0.239 rg
+40 568 5 22 re f
+BT
+0.082 0.320 0.550 rg
+/F2 13 Tf
+54 574 Td (2. School & Land Measurement Examples) Tj
+ET
+BT
+0.120 0.160 0.220 rg
+/F1 10.5 Tf
+50 548 Td (- A rectangular school garden is 24 m long and 15 m wide.) Tj
+ET
+BT
+0.120 0.160 0.220 rg
+/F1 10.5 Tf
+50 532 Td (  Area = 24 * 15 = 360 sq m. Fencing needed = 2*\(24 + 15\) = 78 m.) Tj
+ET
+BT
+0.120 0.160 0.220 rg
+/F1 10.5 Tf
+50 516 Td (- Circular water tank of radius 3.5 m:) Tj
+ET
+BT
+0.120 0.160 0.220 rg
+/F1 10.5 Tf
+50 500 Td (  Circumference = 2 * \(22/7\) * 3.5 = 22 m.) Tj
+ET
+0.941 0.992 0.957 rg
+40 468 532 22 re f
+0.082 0.502 0.239 rg
+40 468 5 22 re f
+BT
+0.082 0.320 0.550 rg
+/F2 13 Tf
+54 474 Td (3. Angles & Triangles) Tj
+ET
+BT
+0.120 0.160 0.220 rg
+/F1 10.5 Tf
+50 448 Td (- Sum of interior angles in any triangle is always 180 degrees.) Tj
+ET
+BT
+0.120 0.160 0.220 rg
+/F1 10.5 Tf
+50 432 Td (- Right triangle \(Pythagoras\): hypotenuse^2 = base^2 + height^2.) Tj
+ET
+BT
+0.120 0.160 0.220 rg
+/F1 10.5 Tf
+50 416 Td (- Example: 3 cm, 4 cm, 5 cm forms a right-angled triangle.) Tj
+ET
+0.85 0.90 0.95 rg
+40 42 532 1 re f
+BT
+0.35 0.42 0.50 rg
+/F1 9 Tf
+40 26 Td (Digital Learning Platform | Study Sheet for Government School Students & Teachers) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2511
+%%EOF

@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15803d">
+  <meta name="description" content="Digital Learning Platform for Government Schools with interactive lessons, downloadable PDF study materials, quizzes, and student progress tracking.">
+  <title>Digital Learning Platform</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Main Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-route="home">
+        <img src="./icons/icon.svg" alt="Digital Learning Platform Logo" class="brand-logo" width="36" height="36">
+        <div class="brand-text">
+          <span class="brand-name">Digital Learning Platform</span>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <svg class="icon-md icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg class="icon-md icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link" data-route="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-route="about">About</a></li>
+          <li><a href="#subjects" class="nav-link" data-route="subjects">Subjects</a></li>
+          <li><a href="#lessons" class="nav-link" data-route="lessons">Lessons</a></li>
+          <li><a href="#materials" class="nav-link" data-route="materials">Study Materials</a></li>
+          <li><a href="#quiz" class="nav-link" data-route="quiz">Quiz</a></li>
+          <li><a href="#progress" class="nav-link" data-route="progress">Progress</a></li>
+          <li><a href="#dashboard" class="nav-link" data-route="dashboard">Student Dashboard</a></li>
+          <li><a href="#teacher" class="nav-link" data-route="teacher">Teacher Dashboard</a></li>
+        </ul>
+
+        <div class="nav-auth-area" id="nav-auth-area">
+          <a href="#login" class="btn btn-sm btn-outline" data-route="login" id="nav-login-btn">Login</a>
+          <a href="#register" class="btn btn-sm btn-primary" data-route="register" id="nav-register-btn">Register</a>
+          <div id="nav-user-chip" class="user-chip hidden">
+            <span class="user-avatar" id="nav-user-avatar" aria-hidden="true">S</span>
+            <div class="user-chip-info">
+              <span id="nav-user-name" class="user-chip-name">Student</span>
+              <span id="nav-user-role" class="user-chip-role">Grade 8</span>
+            </div>
+            <button type="button" id="logout-btn" class="btn-mini btn-outline-danger" title="Sign out">Logout</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification Region -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main Content Area (11 Full Functional Views) -->
+  <main id="main-content" class="main-content" tabindex="-1">
+
+    <!-- ==================== 1. HOME PAGE ==================== -->
+    <section id="page-home" class="page-view active" aria-labelledby="home-heading">
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="eyebrow-badge">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              Classes 6–10 Curriculum
+            </span>
+            <h1 id="home-heading">Digital Learning Platform</h1>
+            <p class="hero-subtitle">
+              Empowering government school students and teachers with curriculum-aligned lessons, downloadable PDF study sheets, self-scoring interactive quizzes, and student progress tracking.
+            </p>
+            <div class="hero-actions">
+              <a href="#subjects" class="btn btn-primary btn-lg" data-route="subjects">
+                Explore Subjects
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="#login" class="btn btn-secondary btn-lg" data-route="login">Student &amp; Teacher Login</a>
+              <a href="#quiz" class="btn btn-outline btn-lg" data-route="quiz">Practice Quizzes</a>
+            </div>
+            <div class="hero-stats" role="list" aria-label="Platform highlights">
+              <div class="stat-pill" role="listitem">
+                <strong>4 Core Subjects</strong>
+                <span>Math, Science, English, Social</span>
+              </div>
+              <div class="stat-pill" role="listitem">
+                <strong>12+ Full Lessons</strong>
+                <span>With Audio Read-Aloud</span>
+              </div>
+              <div class="stat-pill" role="listitem">
+                <strong>8 Study PDFs</strong>
+                <span>Ready to View &amp; Download</span>
+              </div>
+              <div class="stat-pill" role="listitem">
+                <strong>Auto-Scored Quizzes</strong>
+                <span>Instant Answer Review</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-card-stack">
+              <div class="illustration-frame">
+                <svg viewBox="0 0 520 380" class="hero-svg" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="skyBg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#ecfdf5"/>
+                      <stop offset="55%" stop-color="#f0fdf4"/>
+                      <stop offset="100%" stop-color="#eff6ff"/>
+                    </linearGradient>
+                    <linearGradient id="roofGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#15803d"/>
+                      <stop offset="100%" stop-color="#1d4ed8"/>
+                    </linearGradient>
+                    <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#86efac"/>
+                      <stop offset="100%" stop-color="#4ade80"/>
+                    </linearGradient>
+                    <linearGradient id="tabletScreen" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#15803d"/>
+                      <stop offset="100%" stop-color="#0284c7"/>
+                    </linearGradient>
+                    <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <circle cx="2" cy="2" r="1.3" fill="#93c5fd" opacity="0.45"/>
+                    </pattern>
+                  </defs>
+
+                  <!-- Soft Educational Background -->
+                  <rect width="520" height="380" rx="24" fill="url(#skyBg)"/>
+                  <rect width="520" height="380" rx="24" fill="url(#dotGrid)"/>
+                  <circle cx="445" cy="72" r="38" fill="#fde047" opacity="0.78"/>
+                  <circle cx="445" cy="72" r="52" fill="#fef08a" opacity="0.35"/>
+
+                  <!-- Green Hills & Tree -->
+                  <path d="M0 290 Q135 245 270 282 T520 270 L520 380 L0 380 Z" fill="url(#hillGrad)" opacity="0.75"/>
+                  <path d="M0 322 Q180 286 350 320 T520 308 L520 380 L0 380 Z" fill="#16a34a" opacity="0.45"/>
+                  <rect x="44" y="232" width="10" height="58" rx="4" fill="#78350f"/>
+                  <circle cx="49" cy="222" r="24" fill="#15803d"/>
+                  <circle cx="35" cy="232" r="16" fill="#22c55e"/>
+                  <circle cx="64" cy="232" r="16" fill="#16a34a"/>
+
+                  <!-- Government School Building with Solar Panel -->
+                  <rect x="78" y="168" width="224" height="122" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+                  <polygon points="62,172 190,96 318,172" fill="url(#roofGrad)"/>
+                  <!-- Solar Panel on Roof -->
+                  <polygon points="212,130 264,158 242,164 190,136" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5"/>
+                  <!-- School Flag -->
+                  <line x1="190" y1="54" x2="190" y2="96" stroke="#1e293b" stroke-width="3"/>
+                  <rect x="190" y="56" width="38" height="22" rx="3" fill="#16a34a"/>
+                  <circle cx="209" cy="67" r="4" fill="#ffffff"/>
+                  <!-- Door & Windows -->
+                  <rect x="168" y="216" width="44" height="74" rx="5" fill="#1d4ed8"/>
+                  <circle cx="204" cy="254" r="3" fill="#fde047"/>
+                  <rect x="102" y="198" width="44" height="40" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                  <line x1="124" y1="198" x2="124" y2="238" stroke="#1d4ed8" stroke-width="1.5"/>
+                  <line x1="102" y1="218" x2="146" y2="218" stroke="#1d4ed8" stroke-width="1.5"/>
+                  <rect x="234" y="198" width="44" height="40" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                  <line x1="256" y1="198" x2="256" y2="238" stroke="#15803d" stroke-width="1.5"/>
+                  <line x1="234" y1="218" x2="278" y2="218" stroke="#15803d" stroke-width="1.5"/>
+
+                  <!-- Floating Subject Mastery Card (Top Left) -->
+                  <rect x="24" y="30" width="152" height="78" rx="14" fill="#ffffff" stroke="#bbf7d0" stroke-width="2"/>
+                  <circle cx="56" cy="69" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>
+                  <text x="56" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">92%</text>
+                  <rect x="86" y="49" width="72" height="10" rx="4" fill="#1d4ed8" opacity="0.85"/>
+                  <rect x="86" y="66" width="58" height="8" rx="4" fill="#86efac"/>
+                  <rect x="86" y="81" width="66" height="8" rx="4" fill="#cbd5e1"/>
+
+                  <!-- Digital Learning Tablet Showcase (Right) -->
+                  <rect x="290" y="138" width="204" height="172" rx="18" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+                  <rect x="304" y="154" width="176" height="46" rx="10" fill="url(#tabletScreen)"/>
+                  <text x="318" y="176" font-size="11" font-weight="800" fill="#ffffff">Digital Learning Platform</text>
+                  <text x="318" y="191" font-size="9.5" fill="#dbeafe">Math &bull; Science &bull; English &bull; Social</text>
+                  <!-- Lesson Bars & Icons inside Tablet -->
+                  <rect x="306" y="212" width="112" height="12" rx="4" fill="#dcfce7"/>
+                  <rect x="306" y="232" width="144" height="10" rx="4" fill="#e2e8f0"/>
+                  <rect x="306" y="250" width="128" height="10" rx="4" fill="#dbeafe"/>
+                  <!-- Audio Play & Check Pill -->
+                  <rect x="306" y="272" width="82" height="24" rx="12" fill="#15803d"/>
+                  <polygon points="322,279 322,289 331,284" fill="#ffffff"/>
+                  <text x="338" y="287" font-size="9.5" font-weight="700" fill="#ffffff">Lesson</text>
+                  <circle cx="458" cy="284" r="14" fill="#16a34a"/>
+                  <polyline points="452,284 456,288 465,279" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                  <!-- Science Beaker & Books Cluster (Bottom Left) -->
+                  <rect x="44" y="302" width="96" height="48" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+                  <path d="M68 313 L68 322 L59 338 Q58 341 62 341 L82 341 Q86 341 85 338 L76 322 L76 313 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                  <path d="M63 332 L81 332 L84 339 L60 339 Z" fill="#22c55e" opacity="0.8"/>
+                  <text x="95" y="325" font-size="10" font-weight="700" fill="#1e40af">STEM</text>
+                  <text x="95" y="338" font-size="9" fill="#475569">Quizzes</text>
+
+                  <!-- Graduation Cap Accent (Top Center) -->
+                  <polygon points="274,42 308,28 342,42 308,56" fill="#1d4ed8"/>
+                  <path d="M286 48 L286 60 Q308 68 330 60 L330 48" fill="#15803d"/>
+                  <line x1="340" y1="43" x2="340" y2="62" stroke="#eab308" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <div class="floating-metric">
+                <span class="badge-green">School Ready</span>
+                <p>Interactive lessons, printable PDF sheets, and auto-graded quizzes designed for school classrooms and computer labs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subject Quick Access Grid -->
+      <section class="section-pad">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Core Curriculum Subjects</h2>
+              <p>Structured lessons, downloadable PDF notes, and self-scoring quizzes for Grades 6–10.</p>
+            </div>
+            <a href="#subjects" class="btn btn-outline" data-route="subjects">View All Subjects</a>
+          </div>
+          <div id="home-subjects-grid" class="cards-grid-4"></div>
+        </div>
+      </section>
+
+      <!-- Platform Highlights -->
+      <section class="section-pad section-tint">
+        <div class="container">
+          <div class="section-header center">
+            <div>
+              <h2>Built for Modern Government Classrooms</h2>
+              <p>Simple, fast, and accessible educational tools tailored for students and teachers.</p>
+            </div>
+          </div>
+          <div class="cards-grid-3">
+            <article class="feature-card">
+              <div class="feature-icon icon-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3>Interactive Curriculum</h3>
+              <p>Structured Mathematics, Science, English, and Social Studies lessons with worked village examples and Read-Aloud audio support.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <h3>Downloadable PDF Materials</h3>
+              <p>Students and teachers can preview and download printable PDF revision worksheets across all subjects directly in the browser.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon icon-teal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <h3>Auto-Graded Quizzes &amp; Tracking</h3>
+              <p>Practice quizzes grade answers immediately with explanations, while student progress and demo sessions save in browser localStorage.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Portals Banner -->
+      <section class="section-pad">
+        <div class="container">
+          <div class="cta-banner">
+            <div>
+              <h2>Ready to Start Learning or Managing Your Class?</h2>
+              <p>Sign in with a student account, register a new learner, or explore the Teacher Dashboard to publish lessons and monitor student mastery.</p>
+            </div>
+            <div class="cta-actions">
+              <a href="#register" class="btn btn-primary" data-route="register">Register Student</a>
+              <a href="#teacher" class="btn btn-secondary" data-route="teacher">Open Teacher Dashboard</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 2. ABOUT PAGE ==================== -->
+    <section id="page-about" class="page-view" aria-labelledby="about-heading">
+      <div class="container section-pad">
+        <div class="page-banner banner-blue-green">
+          <span class="badge-white">About</span>
+          <h1 id="about-heading">About Digital Learning Platform</h1>
+          <p>Designed specifically for government schools operating with shared devices, intermittent electricity, and limited internet bandwidth.</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="card">
+            <h2>Our Mission</h2>
+            <p>Students in government schools deserve clear, structured digital revision materials that work smoothly on school lab computers, tablets, and mobile browsers. Digital Learning Platform provides curriculum-aligned lessons, printable PDFs, and instant quizzes in one unified web portal.</p>
+            <ul class="check-list">
+              <li>Zero external CDN dependencies — 100% self-contained HTML, CSS, and JavaScript</li>
+              <li>Lightweight design for low-bandwidth school and home internet connections</li>
+              <li>Built-in Text-to-Speech (Read Aloud) support for auditory learners</li>
+              <li>Shared-device friendly with student switching and teacher classroom reporting</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h2>Platform Architecture &amp; Data Privacy</h2>
+            <p>Digital Learning Platform runs as a fast online web application using clean HTML, CSS, JavaScript, and browser <code>localStorage</code>:</p>
+            <div class="tech-list">
+              <div class="tech-item">
+                <strong>Online Study Materials &amp; PDFs</strong>
+                <span>Students can preview PDF study sheets directly inside the built-in modal viewer or download them for printing.</span>
+              </div>
+              <div class="tech-item">
+                <strong>Local Progress Tracking (`localStorage`)</strong>
+                <span>Stores completed lessons, quiz attempts, and teacher-published classroom notices in browser <code>localStorage</code>.</span>
+              </div>
+              <div class="tech-item">
+                <strong>Demo Authentication Notice</strong>
+                <span>User accounts in this prototype use browser <code>localStorage</code> for demonstration only and are not production-secure.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <section class="card mt-lg" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions for Schools &amp; Teachers</h2>
+          <div class="faq-list">
+            <details open>
+              <summary>How do students study lessons and PDFs on Digital Learning Platform?</summary>
+              <p>Open <strong>Subjects</strong> or <strong>Lessons</strong> to read structured guides with worked examples and Text-to-Speech audio. Visit <strong>Study Materials</strong> to preview PDF revision sheets in-browser or download them.</p>
+            </details>
+            <details>
+              <summary>How are quiz scores graded and saved?</summary>
+              <p>The automatic grading engine scores each quiz immediately upon submission, displays full answer explanations, and saves your attempt history to browser <code>localStorage</code> so you can review progress anytime.</p>
+            </details>
+            <details>
+              <summary>Can teachers add custom lessons or announcements for their village school?</summary>
+              <p>Yes! Open the <strong>Teacher Dashboard</strong> to publish custom lessons or school announcements. They are saved in <code>localStorage</code> and immediately appear on the Student Dashboard and Lessons page.</p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== 3. STUDENT LOGIN PAGE ==================== -->
+    <section id="page-login" class="page-view" aria-labelledby="login-heading">
+      <div class="container section-pad auth-container">
+        <div class="auth-card">
+          <div class="auth-header">
+            <span class="badge-green">Digital Learning Platform Sign In</span>
+            <h1 id="login-heading">Student &amp; Teacher Login</h1>
+            <p>Access your personalized dashboard, lessons, and saved quiz progress on the Digital Learning Platform.</p>
+          </div>
+
+          <div class="security-notice" role="note">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>
+              <strong>Demo Authentication Notice:</strong> Login sessions and credentials are stored locally in browser <code>localStorage</code> for demonstration purposes only. <strong>This is not production-secure authentication.</strong>
+            </div>
+          </div>
+
+          <div class="role-tabs" role="tablist" aria-label="Select account type">
+            <button type="button" role="tab" aria-selected="true" class="role-tab active" data-login-role="student" id="tab-role-student">Student Login</button>
+            <button type="button" role="tab" aria-selected="false" class="role-tab" data-login-role="teacher" id="tab-role-teacher">Teacher Login</button>
+          </div>
+
+          <form id="login-form" class="auth-form" novalidate>
+            <input type="hidden" id="login-role" value="student">
+            <div class="form-group">
+              <label for="login-identifier">Student Roll Number / User ID</label>
+              <input type="text" id="login-identifier" name="identifier" placeholder="e.g., STU-101 or TCH-01" required autocomplete="username">
+            </div>
+            <div class="form-group">
+              <label for="login-password">Passcode / Password</label>
+              <input type="password" id="login-password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+            </div>
+            <div id="login-error" class="form-error hidden" role="alert"></div>
+            <button type="submit" class="btn btn-primary btn-block">Sign In to Portal</button>
+          </form>
+
+          <div class="demo-creds-box">
+            <h3>Quick 1-Click Demo Accounts</h3>
+            <div class="demo-creds-actions">
+              <button type="button" id="demo-student-login-btn" class="btn btn-sm btn-outline">
+                Use Demo Student (Aarav Patel, Grade 8)
+              </button>
+              <button type="button" id="demo-teacher-login-btn" class="btn btn-sm btn-outline-blue">
+                Use Demo Teacher (Sunita Verma)
+              </button>
+            </div>
+            <p class="muted-small">Demo Student: <code>STU-101</code> / <code>learn123</code> &bull; Demo Teacher: <code>TCH-01</code> / <code>teach123</code></p>
+          </div>
+
+          <p class="auth-footer-link">
+            New student at your government school? <a href="#register" data-route="register">Register a new student account</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. STUDENT REGISTRATION PAGE ==================== -->
+    <section id="page-register" class="page-view" aria-labelledby="register-heading">
+      <div class="container section-pad auth-container">
+        <div class="auth-card auth-card-wide">
+          <div class="auth-header">
+            <span class="badge-blue">Digital Learning Platform Enrollment</span>
+            <h1 id="register-heading">Student Registration</h1>
+            <p>Create a demo student profile on the Digital Learning Platform to track your lessons and quiz scores.</p>
+          </div>
+
+          <div class="security-notice" role="note">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>
+              <strong>Demo Storage Notice:</strong> Registration saves your profile in browser <code>localStorage</code> for demonstration only. Do not enter real sensitive passwords; this is not production-secure.
+            </div>
+          </div>
+
+          <form id="register-form" class="auth-form" novalidate>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="reg-name">Full Name</label>
+                <input type="text" id="reg-name" required placeholder="e.g., Priya Kumari">
+              </div>
+              <div class="form-group">
+                <label for="reg-roll">Roll Number / Student ID</label>
+                <input type="text" id="reg-roll" required placeholder="e.g., STU-109">
+              </div>
+              <div class="form-group">
+                <label for="reg-grade">Class / Grade</label>
+                <select id="reg-grade" required>
+                  <option value="">Select Class</option>
+                  <option value="6">Class 6</option>
+                  <option value="7">Class 7</option>
+                  <option value="8" selected>Class 8</option>
+                  <option value="9">Class 9</option>
+                  <option value="10">Class 10</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="reg-village">Village / Block</label>
+                <input type="text" id="reg-village" required placeholder="e.g., Rampur Block">
+              </div>
+              <div class="form-group full-span">
+                <label for="reg-school">Government School Name</label>
+                <input type="text" id="reg-school" required placeholder="e.g., Govt. High School Rampur">
+              </div>
+              <div class="form-group">
+                <label for="reg-password">Create Passcode (min 4 chars)</label>
+                <input type="password" id="reg-password" required minlength="4" placeholder="Enter passcode">
+              </div>
+              <div class="form-group">
+                <label for="reg-confirm">Confirm Passcode</label>
+                <input type="password" id="reg-confirm" required minlength="4" placeholder="Re-enter passcode">
+              </div>
+            </div>
+            <div id="register-error" class="form-error hidden" role="alert"></div>
+            <button type="submit" class="btn btn-primary btn-block">Create Student Account &amp; Start Learning</button>
+          </form>
+
+          <p class="auth-footer-link">
+            Already registered? <a href="#login" data-route="login">Sign in to your account</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. STUDENT DASHBOARD PAGE ==================== -->
+    <section id="page-dashboard" class="page-view" aria-labelledby="dashboard-heading">
+      <div class="container section-pad">
+        <div class="dashboard-header-card">
+          <div>
+            <span class="badge-white" id="dash-school-badge">Digital Learning Platform</span>
+            <h1 id="dashboard-heading">Welcome back, <span id="dash-student-name">Student</span>!</h1>
+            <p id="dash-student-meta">Class 8 &bull; Online learning portal &bull; Progress saved in localStorage</p>
+          </div>
+          <div class="dash-quick-btns">
+            <a href="#lessons" class="btn btn-white" data-route="lessons">Continue Lessons</a>
+            <a href="#quiz" class="btn btn-accent" data-route="quiz">Take a Quiz</a>
+          </div>
+        </div>
+
+        <div id="dash-guest-notice" class="info-banner hidden">
+          <span>You are browsing in <strong>Guest Preview Mode</strong>. Sign in or register to save personalized scores under your roll number.</span>
+          <a href="#login" class="btn btn-sm btn-primary" data-route="login">Login / Register</a>
+        </div>
+
+        <!-- KPI Metrics Row -->
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Lessons Completed</span>
+            <strong class="kpi-value" id="dash-lessons-count">0 / 12</strong>
+            <span class="kpi-sub" id="dash-lessons-pct">0% curriculum complete</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Quizzes Attempted</span>
+            <strong class="kpi-value" id="dash-quizzes-count">0</strong>
+            <span class="kpi-sub" id="dash-avg-score">Average Score: --</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Active Subjects</span>
+            <strong class="kpi-value" id="dash-subjects-count">4 Subjects</strong>
+            <span class="kpi-sub">Math, Science, English &amp; Social</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Study Materials</span>
+            <strong class="kpi-value" id="dash-materials-count">8 PDFs</strong>
+            <span class="kpi-sub">Available to view &amp; download</span>
+          </article>
+        </div>
+
+        <div class="dashboard-two-col mt-lg">
+          <section class="card" aria-labelledby="dash-subj-heading">
+            <div class="card-head-row">
+              <h2 id="dash-subj-heading">Subject Progress Overview</h2>
+              <a href="#progress" class="link-action" data-route="progress">Detailed Report</a>
+            </div>
+            <div id="dash-subject-bars" class="progress-bars-stack"></div>
+          </section>
+
+          <section class="card" aria-labelledby="dash-announce-heading">
+            <div class="card-head-row">
+              <h2 id="dash-announce-heading">Teacher Announcements &amp; Study Tips</h2>
+              <span class="badge-blue">Classroom Board</span>
+            </div>
+            <div id="dash-announcements-list" class="announcements-list"></div>
+          </section>
+        </div>
+
+        <section class="card mt-lg" aria-labelledby="dash-recent-heading">
+          <div class="card-head-row">
+            <h2 id="dash-recent-heading">Recent Quiz Attempts</h2>
+            <a href="#quiz" class="btn btn-sm btn-outline" data-route="quiz">Open Quiz Center</a>
+          </div>
+          <div id="dash-recent-quizzes"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SUBJECTS PAGE ==================== -->
+    <section id="page-subjects" class="page-view" aria-labelledby="subjects-heading">
+      <div class="container section-pad">
+        <div class="page-header-row">
+          <div>
+            <span class="badge-green">Curriculum Explorer</span>
+            <h1 id="subjects-heading">Subjects &amp; Curriculum</h1>
+            <p>Explore Mathematics, Science, English, and Social Studies. Jump straight into interactive lessons, PDF study sheets, and practice quizzes.</p>
+          </div>
+          <div class="filter-controls">
+            <label for="subject-grade-filter" class="sr-only">Filter by Grade</label>
+            <select id="subject-grade-filter" class="select-input">
+              <option value="all">All Grades (6–10)</option>
+              <option value="7">Class 7 Focus</option>
+              <option value="8">Class 8 Focus</option>
+              <option value="9">Class 9 Focus</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="subjects-full-grid" class="subjects-detail-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. LESSONS PAGE ==================== -->
+    <section id="page-lessons" class="page-view" aria-labelledby="lessons-heading">
+      <div class="container section-pad">
+        <div class="page-header-row">
+          <div>
+            <span class="badge-blue">Interactive Curriculum</span>
+            <h1 id="lessons-heading">Interactive Lessons</h1>
+            <p>Read structured lessons, listen via Text-to-Speech, check your understanding, and mark lessons complete.</p>
+          </div>
+          <div class="filter-controls">
+            <input type="search" id="lesson-search-input" class="text-input" placeholder="Search lessons..." aria-label="Search lessons">
+            <select id="lesson-subject-filter" class="select-input" aria-label="Filter lessons by subject">
+              <option value="all">All Subjects</option>
+              <option value="math">Mathematics</option>
+              <option value="science">Science</option>
+              <option value="english">English</option>
+              <option value="social">Social Studies</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lessons-workspace">
+          <aside class="lessons-sidebar" aria-label="Lesson list">
+            <div id="lessons-list" class="lessons-list"></div>
+          </aside>
+
+          <article id="lesson-reader" class="lesson-reader card" aria-live="polite">
+            <!-- Dynamically populated active lesson -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. STUDY MATERIALS PAGE ==================== -->
+    <section id="page-materials" class="page-view" aria-labelledby="materials-heading">
+      <div class="container section-pad">
+        <div class="page-header-row">
+          <div>
+            <span class="badge-green">Downloadable Guides</span>
+            <h1 id="materials-heading">Study Materials &amp; PDFs</h1>
+            <p>Preview printable PDF guides directly in your browser or download them for revision and classroom handouts.</p>
+          </div>
+          <div class="filter-controls">
+            <select id="material-subject-filter" class="select-input" aria-label="Filter materials by subject">
+              <option value="all">All Subjects</option>
+              <option value="math">Mathematics</option>
+              <option value="science">Science</option>
+              <option value="english">English</option>
+              <option value="social">Social Studies</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="materials-grid" class="materials-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. QUIZ PAGE ==================== -->
+    <section id="page-quiz" class="page-view" aria-labelledby="quiz-heading">
+      <div class="container section-pad">
+        <div class="page-header-row">
+          <div>
+            <span class="badge-blue">Automatic Scoring</span>
+            <h1 id="quiz-heading">Interactive Practice Quizzes</h1>
+            <p>Test your knowledge across all subjects. Quizzes are graded automatically with full explanations and saved to your student progress.</p>
+          </div>
+          <div class="filter-controls">
+            <select id="quiz-subject-filter" class="select-input" aria-label="Filter quizzes by subject">
+              <option value="all">All Subjects</option>
+              <option value="math">Mathematics</option>
+              <option value="science">Science</option>
+              <option value="english">English</option>
+              <option value="social">Social Studies</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quiz Selection View -->
+        <div id="quiz-hub-view" class="quiz-grid"></div>
+
+        <!-- Active Quiz Runner View -->
+        <div id="quiz-runner-view" class="quiz-runner card hidden" aria-live="polite"></div>
+
+        <!-- Quiz Results & Review View -->
+        <div id="quiz-results-view" class="quiz-results card hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. PROGRESS TRACKING PAGE ==================== -->
+    <section id="page-progress" class="page-view" aria-labelledby="progress-heading">
+      <div class="container section-pad">
+        <div class="page-header-row">
+          <div>
+            <span class="badge-green">Student Analytics</span>
+            <h1 id="progress-heading">Progress Tracking</h1>
+            <p>Monitor completed lessons, quiz score trends, and subject mastery stored in your browser's localStorage.</p>
+          </div>
+          <div class="filter-controls">
+            <button type="button" id="export-progress-btn" class="btn btn-primary">Export Progress (JSON)</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Overall Completion</span>
+            <strong class="kpi-value" id="prog-overall-pct">0%</strong>
+            <span class="kpi-sub" id="prog-lessons-fraction">0 of 12 lessons completed</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Average Quiz Score</span>
+            <strong class="kpi-value" id="prog-avg-quiz">--</strong>
+            <span class="kpi-sub" id="prog-total-attempts">0 quiz attempts recorded</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Best Quiz Score</span>
+            <strong class="kpi-value" id="prog-best-score">--</strong>
+            <span class="kpi-sub">Highest recorded percentage</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Learning Level</span>
+            <strong class="kpi-value" id="prog-mastery-level">Starter</strong>
+            <span class="kpi-sub">Based on lessons &amp; quizzes</span>
+          </article>
+        </div>
+
+        <div class="dashboard-two-col mt-lg">
+          <section class="card" aria-labelledby="prog-subject-heading">
+            <h2 id="prog-subject-heading">Subject-Wise Mastery Breakdown</h2>
+            <div id="prog-subject-breakdown" class="progress-bars-stack"></div>
+          </section>
+
+          <section class="card" aria-labelledby="prog-activity-heading">
+            <div class="card-head-row">
+              <h2 id="prog-activity-heading">Completed Lessons Log</h2>
+              <span class="badge-green">Saved in localStorage</span>
+            </div>
+            <p class="muted-small">Lessons you have marked complete during your study sessions.</p>
+            <div id="prog-completed-lessons-list" class="sync-queue-list"></div>
+          </section>
+        </div>
+
+        <section class="card mt-lg" aria-labelledby="prog-history-heading">
+          <div class="card-head-row">
+            <h2 id="prog-history-heading">Complete Quiz Attempt History</h2>
+            <button type="button" id="reset-demo-progress-btn" class="btn btn-sm btn-outline-danger">Reset My Progress</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Quiz Title</th>
+                  <th>Subject</th>
+                  <th>Score</th>
+                  <th>Percentage</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="prog-quiz-history-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== 11. TEACHER DASHBOARD PAGE ==================== -->
+    <section id="page-teacher" class="page-view" aria-labelledby="teacher-heading">
+      <div class="container section-pad">
+        <div class="dashboard-header-card banner-teacher">
+          <div>
+            <span class="badge-white">Educator Portal</span>
+            <h1 id="teacher-heading">Teacher Dashboard &amp; Classroom Overview</h1>
+            <p id="teacher-subtitle">Monitor classroom progress, publish lessons &amp; notices, and export student performance reports.</p>
+          </div>
+          <div class="dash-quick-btns">
+            <button type="button" id="teacher-export-csv-btn" class="btn btn-white">Export Class CSV</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Enrolled Students</span>
+            <strong class="kpi-value" id="tch-student-count">0</strong>
+            <span class="kpi-sub">Registered demo learners</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Class Quiz Average</span>
+            <strong class="kpi-value" id="tch-class-avg">--</strong>
+            <span class="kpi-sub">Across all 4 subjects</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Custom Teacher Lessons</span>
+            <strong class="kpi-value" id="tch-custom-lessons-count">0</strong>
+            <span class="kpi-sub">Published for students</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Total Quiz Submissions</span>
+            <strong class="kpi-value" id="tch-total-submissions">0</strong>
+            <span class="kpi-sub">Auto-graded across class</span>
+          </article>
+        </div>
+
+        <div class="dashboard-two-col mt-lg">
+          <!-- Publish Custom Lesson / Announcement -->
+          <section class="card" aria-labelledby="tch-publish-heading">
+            <h2 id="tch-publish-heading">Publish Lesson or Class Announcement</h2>
+            <p class="muted-small">Content created here saves to <code>localStorage</code> and appears immediately in Student Dashboard and Lessons.</p>
+            <form id="teacher-publish-form" class="auth-form">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="tch-item-type">Content Type</label>
+                  <select id="tch-item-type" required>
+                    <option value="lesson">New Custom Lesson</option>
+                    <option value="announcement">Class Announcement</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="tch-item-subject">Subject</label>
+                  <select id="tch-item-subject" required>
+                    <option value="math">Mathematics</option>
+                    <option value="science">Science</option>
+                    <option value="english">English</option>
+                    <option value="social">Social Studies</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="tch-item-grade">Target Class</label>
+                  <select id="tch-item-grade" required>
+                    <option value="6">Class 6</option>
+                    <option value="7">Class 7</option>
+                    <option value="8" selected>Class 8</option>
+                    <option value="9">Class 9</option>
+                    <option value="10">Class 10</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="tch-item-title">Title</label>
+                  <input type="text" id="tch-item-title" required placeholder="e.g., Village Water Testing Activity">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="tch-item-body">Lesson Notes / Announcement Message</label>
+                <textarea id="tch-item-body" rows="4" required placeholder="Write clear, student-friendly notes, key formulas, or homework instructions..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Publish to Classroom</button>
+            </form>
+          </section>
+
+          <!-- Subject Performance Summary -->
+          <section class="card" aria-labelledby="tch-analytics-heading">
+            <h2 id="tch-analytics-heading">Classroom Subject Performance</h2>
+            <div id="teacher-subject-analytics" class="progress-bars-stack"></div>
+            <div class="mt-md">
+              <h3>Published Notices &amp; Custom Lessons</h3>
+              <div id="teacher-published-list" class="announcements-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Student Roster Table -->
+        <section class="card mt-lg" aria-labelledby="tch-roster-heading">
+          <div class="page-header-row">
+            <div>
+              <h2 id="tch-roster-heading">Student Progress Roster</h2>
+              <p class="muted-small">Click "Inspect" on any student to view their quiz breakdown or add a teacher remark.</p>
+            </div>
+            <div class="filter-controls">
+              <input type="search" id="teacher-student-search" class="text-input" placeholder="Search name, ID, village..." aria-label="Search students">
+              <select id="teacher-grade-filter" class="select-input" aria-label="Filter students by class">
+                <option value="all">All Classes</option>
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8">Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Roll No.</th>
+                  <th>Student Name</th>
+                  <th>Class</th>
+                  <th>Village / School</th>
+                  <th>Lessons Done</th>
+                  <th>Avg Quiz Score</th>
+                  <th>Teacher Remark</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-roster-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PDF Preview Modal -->
+  <div id="pdf-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+    <div class="modal-backdrop" data-close-modal="pdf-modal"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="pdf-modal-title">Study Material Preview</h2>
+          <p id="pdf-modal-meta" class="muted-small"></p>
+        </div>
+        <div class="modal-header-actions">
+          <a id="pdf-modal-download" href="#" download class="btn btn-sm btn-primary">Download PDF</a>
+          <button type="button" class="btn btn-sm btn-outline" data-close-modal="pdf-modal">Close</button>
+        </div>
+      </div>
+      <div class="modal-body pdf-modal-body">
+        <iframe id="pdf-preview-frame" title="PDF Study Material Viewer" class="pdf-frame"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Inspection / Teacher Remark Modal -->
+  <div id="student-detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="student-modal-title">
+    <div class="modal-backdrop" data-close-modal="student-detail-modal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="student-modal-title">Student Report</h2>
+        <button type="button" class="btn btn-sm btn-outline" data-close-modal="student-detail-modal">Close</button>
+      </div>
+      <div id="student-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-accent-bar" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div class="footer-about-col">
+        <div class="brand brand-footer">
+          <img src="./icons/icon.svg" alt="Digital Learning Platform Logo" width="34" height="34">
+          <strong>Digital Learning Platform</strong>
+        </div>
+        <h3 class="footer-subheading">About Digital Learning Platform</h3>
+        <p class="footer-desc">A dedicated Digital Learning Platform for Government Schools providing structured lessons, printable PDF guides, auto-scored quizzes, and classroom tracking in an accessible online portal.</p>
+        <p class="footer-demo-pill">Demo Notice: Authentication &amp; student progress use browser <code>localStorage</code> for demo purposes only (not production-secure).</p>
+      </div>
+
+      <div>
+        <h3>Useful Links</h3>
+        <ul class="footer-links">
+          <li><a href="#home" data-route="home">Home</a></li>
+          <li><a href="#about" data-route="about">About &amp; Mission</a></li>
+          <li><a href="#subjects" data-route="subjects">Subjects Overview</a></li>
+          <li><a href="#lessons" data-route="lessons">Interactive Lessons</a></li>
+          <li><a href="#materials" data-route="materials">PDF Study Materials</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Student &amp; Teacher Portals</h3>
+        <ul class="footer-links">
+          <li><a href="#quiz" data-route="quiz">Practice Quizzes</a></li>
+          <li><a href="#progress" data-route="progress">Progress Tracking</a></li>
+          <li><a href="#dashboard" data-route="dashboard">Student Dashboard</a></li>
+          <li><a href="#teacher" data-route="teacher">Teacher Dashboard</a></li>
+          <li><a href="#login" data-route="login">Student / Teacher Login</a></li>
+          <li><a href="#register" data-route="register">Student Registration</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact &amp; School Support</h3>
+        <ul class="footer-contact-list">
+          <li>
+            <strong>School Resource Desk</strong>
+            <span>Block Education &amp; Digital Resource Center, Rampur</span>
+          </li>
+          <li>
+            <strong>Support Email (Demo)</strong>
+            <span>helpdesk@digitallearningplatform.example</span>
+          </li>
+          <li>
+            <strong>School Helpline (Demo)</strong>
+            <span>+91 1800-000-0000 &bull; Mon–Sat, 9 AM – 5 PM</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 Digital Learning Platform</span>
+        <span>Built with HTML, CSS, JavaScript &amp; localStorage</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
